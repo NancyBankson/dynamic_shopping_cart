@@ -44,6 +44,7 @@ addProductButton.addEventListener("click", function () {
   fullCart.push(itemInfo);
   updateTotalPrice(itemPrice);
   let cartCell = document.createElement("li");
+  cartCell.id = `cell${itemId}`;
   cartCell.innerHTML = `${cartItem}  ${itemPrice}  Quantity: ${itemQuantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
   itemId++;
   cart.appendChild(cartCell);
@@ -78,7 +79,12 @@ if (event.target.classList.contains("add")) {
     console.log(fullCart);
     updateTotalPrice(addQuantityPrice);
     fullCart[itemId].Quantity++;
-    console.log("new quantity is " + fullCart[itemId].Quantity)
+    console.log("new quantity is " + fullCart[itemId].Quantity);
+    let content = document.getElementById(`cell${itemId}`);
+    let cellContents = event.target.closest("li");
+    cellContents.innerHTML = `${fullCart[itemId].Name}  ${fullCart[itemId].Price}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
+    content.replaceWith(cellContents);
+
   }
   if (event.target.classList.contains("subtract")) {
   console.log("registered click")
