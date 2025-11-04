@@ -14,14 +14,6 @@ function updateTotalPrice(amount) {
   totalPriceSpan.textContent = totalPrice.toFixed(2);
 }
 
-// Function to remove an item
-function removeItem(event) {
-  const item = event.target.closest('li');
-  const price = parseFloat(item.dataset.price);
-  updateTotalPrice(-price);
-  item.remove();
-}
-
 addProductButton.addEventListener("click", function () {
   // item name validation
   if (!productNameInput.validity.valid) {
