@@ -45,7 +45,7 @@ addProductButton.addEventListener("click", function () {
   updateTotalPrice(itemPrice);
   let cartCell = document.createElement("li");
   cartCell.id = `cell${itemId}`;
-  cartCell.innerHTML = `${cartItem}  ${itemPrice}  Quantity: ${itemQuantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
+  cartCell.innerHTML = `${cartItem}  $ ${itemPrice.toFixed(2)}  Quantity: ${itemQuantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
   itemId++;
   cart.appendChild(cartCell);
   productNameInput.value = "";
@@ -71,7 +71,7 @@ if (event.target.classList.contains("add")) {
     fullCart[itemId].Quantity++;
     let content = document.getElementById(`cell${itemId}`);
     let cellContents = event.target.closest("li");
-    cellContents.innerHTML = `${fullCart[itemId].Name}  ${fullCart[itemId].Price}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
+    cellContents.innerHTML = `${fullCart[itemId].Name}  $ ${fullCart[itemId].Price.toFixed(2)}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
     content.replaceWith(cellContents);
 
   }
@@ -84,7 +84,7 @@ if (event.target.classList.contains("add")) {
     fullCart[itemId].Quantity--;
     let content = document.getElementById(`cell${itemId}`);
     let cellContents = event.target.closest("li");
-    cellContents.innerHTML = `${fullCart[itemId].Name}  ${fullCart[itemId].Price}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
+    cellContents.innerHTML = `${fullCart[itemId].Name}  $ ${fullCart[itemId].Price.toFixed(2)}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
     content.replaceWith(cellContents);
   }
 
