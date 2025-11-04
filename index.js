@@ -23,16 +23,15 @@ function removeItem(event) {
 }
 
 addProductButton.addEventListener("click", function () {
-
+  // item name validation
   if (!productNameInput.validity.valid) {
     alert('Please enter an item.');
     productNameInput.focus();
     return; // Stop further processing if invalid
   }
-
-
   let cartItem = productNameInput.value;
   let itemPrice = parseFloat(productPriceInput.value);
+  let itemQuantity = 1;
   if (isNaN(itemPrice)) {
     alert('Please enter the price of the item as a number.');
     productPriceInput.focus();
@@ -41,11 +40,11 @@ addProductButton.addEventListener("click", function () {
   let itemInfo = {};
   itemInfo.Name = cartItem;
   itemInfo.Price = itemPrice;
-  itemInfo.Quantity = 1;
+  itemInfo.Quantity = itemQuantity;
   fullCart.push(itemInfo);
   updateTotalPrice(itemPrice);
   let cartCell = document.createElement("li");
-  cartCell.innerHTML = `${cartItem}  ${itemPrice} <button id="${itemId}" class="remove">Remove from Cart</button>`;
+  cartCell.innerHTML = `${cartItem}  ${itemPrice}  Quantity: ${itemQuantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
   itemId++;
   cart.appendChild(cartCell);
   productNameInput.value = "";
@@ -55,12 +54,45 @@ addProductButton.addEventListener("click", function () {
 cart.addEventListener("click", (event) => {
   if (event.target.classList.contains("remove")) {
     const itemToRemove = event.target.closest("li");
-    let removalPriceId = parseFloat(event.target.closest("button").id);
-    let removalPrice = fullCart[removalPriceId].Price;
-    console.log(fullCart[removalPriceId]);
+    let removalPriceId = event.target.closest("button").id;
     console.log(removalPriceId);
+    let itemId = parseInt(removalPriceId.slice(3));
+    console.log(itemId);
+    let removalPrice = fullCart[itemId].Price;
+    console.log(fullCart[itemId]);
+    console.log(itemId);
     console.log(fullCart);
     updateTotalPrice(-removalPrice);
     itemToRemove.remove();
   }
+
+if (event.target.classList.contains("add")) {
+  console.log("registered click")
+    // const itemToRemove = event.target.closest("li");
+    let addQuantityId = event.target.closest("button").id;
+    let itemId = parseInt(addQuantityId.slice(3));
+    console.log(itemId);
+    let addQuantityPrice = fullCart[itemId].Price;
+    console.log(fullCart[itemId]);
+    console.log(itemId);
+    console.log(fullCart);
+    updateTotalPrice(addQuantityPrice);
+    fullCart[itemId].Quantity++;
+    console.log("new quantity is " + fullCart[itemId].Quantity)
+  }
+  if (event.target.classList.contains("subtract")) {
+  console.log("registered click")
+    // const itemToRemove = event.target.closest("li");
+    let subtractQuantityId = event.target.closest("button").id;
+    let itemId = parseInt(subtractQuantityId.slice(3));
+    console.log(itemId);
+    let subtractQuantityPrice = fullCart[itemId].Price;
+    console.log(fullCart[itemId]);
+    console.log(itemId);
+    console.log(fullCart);
+    updateTotalPrice(-subtractQuantityPrice);
+    fullCart[itemId].Quantity--;
+    console.log("new quantity is " + fullCart[itemId].Quantity)
+  }
+
 })
