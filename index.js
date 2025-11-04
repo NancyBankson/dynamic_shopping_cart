@@ -30,8 +30,14 @@ addProductButton.addEventListener("click", function () {
     return; // Stop further processing if invalid
   }
 
+
   let cartItem = productNameInput.value;
   let itemPrice = parseFloat(productPriceInput.value);
+  if (isNaN(itemPrice)) {
+    alert('Please enter the price of the item as a number.');
+    productPriceInput.focus();
+    return; // Stop further processing if invalid
+  }
   let itemInfo = {};
   itemInfo.Name = cartItem;
   itemInfo.Price = itemPrice;
