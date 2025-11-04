@@ -56,30 +56,19 @@ cart.addEventListener("click", (event) => {
   if (event.target.classList.contains("remove")) {
     const itemToRemove = event.target.closest("li");
     let removalPriceId = event.target.closest("button").id;
-    console.log(removalPriceId);
     let itemId = parseInt(removalPriceId.slice(3));
-    console.log(itemId);
     let removalPrice = fullCart[itemId].Price;
-    console.log(fullCart[itemId]);
-    console.log(itemId);
-    console.log(fullCart);
     updateTotalPrice(-removalPrice);
     itemToRemove.remove();
   }
 
 if (event.target.classList.contains("add")) {
-  console.log("registered click")
     // const itemToRemove = event.target.closest("li");
     let addQuantityId = event.target.closest("button").id;
     let itemId = parseInt(addQuantityId.slice(3));
-    console.log(itemId);
     let addQuantityPrice = fullCart[itemId].Price;
-    console.log(fullCart[itemId]);
-    console.log(itemId);
-    console.log(fullCart);
     updateTotalPrice(addQuantityPrice);
     fullCart[itemId].Quantity++;
-    console.log("new quantity is " + fullCart[itemId].Quantity);
     let content = document.getElementById(`cell${itemId}`);
     let cellContents = event.target.closest("li");
     cellContents.innerHTML = `${fullCart[itemId].Name}  ${fullCart[itemId].Price}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
@@ -87,18 +76,16 @@ if (event.target.classList.contains("add")) {
 
   }
   if (event.target.classList.contains("subtract")) {
-  console.log("registered click")
     // const itemToRemove = event.target.closest("li");
     let subtractQuantityId = event.target.closest("button").id;
     let itemId = parseInt(subtractQuantityId.slice(3));
-    console.log(itemId);
     let subtractQuantityPrice = fullCart[itemId].Price;
-    console.log(fullCart[itemId]);
-    console.log(itemId);
-    console.log(fullCart);
     updateTotalPrice(-subtractQuantityPrice);
     fullCart[itemId].Quantity--;
-    console.log("new quantity is " + fullCart[itemId].Quantity)
+    let content = document.getElementById(`cell${itemId}`);
+    let cellContents = event.target.closest("li");
+    cellContents.innerHTML = `${fullCart[itemId].Name}  ${fullCart[itemId].Price}  Quantity: ${fullCart[itemId].Quantity} <button id="add${itemId}" class="add">+</button><button id="sub${itemId}" class="subtract">-</button><button id="rem${itemId}" class="remove">Remove from Cart</button>`;
+    content.replaceWith(cellContents);
   }
 
 })
